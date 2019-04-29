@@ -1,0 +1,115 @@
+﻿using System;
+using System.Collections;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
+
+namespace Collage
+{
+    public class UsedImageSignAdorner : Adorner
+    {
+       
+	
+		#region Data
+
+		private ArrayList _logicalChildren;
+		private TextBlock _textBlock;
+
+		#endregion // Data
+
+		#region Constructor
+
+        public UsedImageSignAdorner(UIElement adornedElement, TextBlock textBlock)
+			: base(adornedElement)
+		{
+			_textBlock = textBlock;
+
+			// Register the TextBlock with the element tree so that
+			// it will be rendered, and can inherit DP values.
+			base.AddLogicalChild(_textBlock);
+			base.AddVisualChild(_textBlock);
+		}
+
+		#endregion // Constructor
+
+		#region Measure/Arrange
+
+		/// <summary>
+		/// Allows the TextBlock to determine how big it wants to be.
+		/// </summary>
+		/// <param name="constraint">A limiting size for the TextBlock.</param>
+		protected override Size MeasureOverride(Size constraint)
+		{
+            Grid element = AdornedElement as Grid;
+            _textBlock.FontSize = element.Height / 4;
+            _textBlock.Measure(element.RenderSize);
+           // _textBlock.Measure(new Size(element.Width - 200, element.Height - 200));
+            return _textBlock.DesiredSize;
+            
+		}
+
+		/// <summary>
+		/// Positions and sizes the TextBlock.
+		/// </summary>
+		/// <param name="finalSize">The actual size of the TextBlock.</param>		
+		protected override Size ArrangeOverride(Size finalSize)
+		{
+            Grid element = AdornedElement as Grid;
+           // _textBlock.Measure(new Size(element.Width-200, element.Height-200));
+            double calc = (element.Width/2) - (_textBlock.DesiredSize.Width/2);
+            Point location = new Point(calc, (element.Height/2)-(_textBlock.DesiredSize.Height/2));
+			Rect rect = new Rect(location, finalSize);
+			_textBlock.Arrange(rect);
+			return finalSize;
+		}
+
+		#endregion // Measure/Arrange
+
+		#region Visual Children
+
+		/// <summary>
+		/// Required for the TextBlock to be rendered.
+		/// </summary>
+		protected override int VisualChildrenCount
+		{
+			get { return 1; }
+		}
+
+		/// <summary>
+		/// Required for the TextBlock to be rendered.
+		/// </summary>
+		protected override Visual GetVisualChild(int index)
+		{
+			if (index != 0)
+				throw new ArgumentOutOfRangeException("index");
+
+			return _textBlock;
+		}
+
+		#endregion // Visual Children
+
+		#region Logical Children
+
+		/// <summary>
+		/// Required for the TextBlock to inherit property values
+		/// from the logical tree, such as FontSize.
+		/// </summary>
+		protected override IEnumerator LogicalChildren
+		{
+			get
+			{
+				if (_logicalChildren == null)
+				{
+					_logicalChildren = new ArrayList();
+					_logicalChildren.Add(_textBlock);
+				}
+
+				return _logicalChildren.GetEnumerator();
+			}
+		}
+
+		#endregion // Logical Children
+	}
+    
+}

@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A4B99555-787E-436C-86C2-B82444834E6C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>UIAdapter</RootNamespace>
+    <AssemblyName>UIAdapter</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge">
+      <HintPath>bin\Release\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Imaging">
+      <HintPath>bin\Release\AForge.Imaging.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Async\Async.cs" />
+    <Compile Include="Async\AsyncUIWrapper.cs" />
+    <Compile Include="Managers\FilesActionManagerDevice.cs" />
+    <Compile Include="Managers\FilesActionManagerFolders.cs" />
+    <Compile Include="Helpers\ProgressState.cs" />
+    <Compile Include="Managers\BaseClasses\FilesActionManagerBase.cs" />
+    <Compile Include="Managers\DriveDetectionManager.cs" />
+    <Compile Include="Managers\FilesActionManager.cs" />
+    <Compile Include="Managers\Interfaces\IFilesManager.cs" />
+    <Compile Include="Managers\UIInterfaces\IDriveDetectionUI.cs" />
+    <Compile Include="NativeWin32\DriveDetector.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Logger\Logger.csproj">
+      <Project>{BFE8A47C-C748-4F82-A628-D11334A953A7}</Project>
+      <Name>Logger</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoGUI.AsyncOperation\PhotoGUI.AsyncOperation.csproj">
+      <Project>{1BAD1A99-229A-4DE6-8D41-686EA1952997}</Project>
+      <Name>PhotoGUI.AsyncOperation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoGUI.Configuration\PhotoGUI.Configuration.csproj">
+      <Project>{D63D39DD-F085-4A62-9CC7-C2B0FE24AE88}</Project>
+      <Name>PhotoGUI.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoManip\PhotoManip.csproj">
+      <Project>{00CD10DE-89BD-463C-8AEE-1C4AF069FF8C}</Project>
+      <Name>PhotoManip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotosLoader\PhotosLoader.csproj">
+      <Project>{BBAA821B-A7A8-4358-B356-02E5A19F6C4F}</Project>
+      <Name>PhotosLoader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PortableDevices\PortableDevices.csproj">
+      <Project>{54A55C7D-0660-48C1-ADC3-C4CD1BD39B86}</Project>
+      <Name>PortableDevices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SecUtil\SecUtil.csproj">
+      <Project>{B13B5382-DB1F-4AF6-A7F6-90F31E13D27E}</Project>
+      <Name>SecUtil</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

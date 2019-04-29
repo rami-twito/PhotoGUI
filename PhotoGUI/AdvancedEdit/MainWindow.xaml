@@ -1,0 +1,175 @@
+﻿<Window x:Class="AdvancedEdit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mycontrols="clr-namespace:AdvancedEdit.CustomControls"
+        xmlns:mymaincontrols="clr-namespace:PhotoGUI.CustomControls"
+        Height="800" Width="1000"
+         Loaded="Window_Loaded"   Title="בחר מסגרת"  ResizeMode="NoResize" WindowState="Maximized" x:Name="BorderWindow" WindowStyle="None" WindowStartupLocation="CenterScreen" FlowDirection="RightToLeft" AllowDrop="True">
+    <Window.Resources>
+        <Style x:Key="styleTreeViewExpandCollapse" TargetType="{x:Type ToggleButton}">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Image x:Name="image"  />
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="true">
+                                <Setter TargetName="image" Property="Source"  />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TreeViewItem">
+            <Style.Resources>
+                <LinearGradientBrush x:Key="ItemAreaBrush" StartPoint="0.5, 0" EndPoint="0.5, 1" Opacity="0.3">
+                    <GradientStop Color="#EEFFFFFF" Offset="0" />
+                    <GradientStop Color="#22000000" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="SelectedItemAreaBrush" StartPoint="0.5, 0" EndPoint="0.5, 1" Opacity="0.4">
+                    <GradientStop Color="#22000000" Offset="0" />
+                    <GradientStop Color="#EEFFFFFF" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="ItemBorderBrush" StartPoint="0.5, 0" EndPoint="0.5, 1">
+                    <GradientStop Color="LightGray" Offset="0" />
+                    <GradientStop Color="Gray" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="SelectedItemBorderBrush" StartPoint="0.5, 0" EndPoint="0.5, 1">
+                    <GradientStop Color="Gray" Offset="0" />
+                    <GradientStop Color="LightGray" Offset="1" />
+                </LinearGradientBrush>
+                <DropShadowBitmapEffect x:Key="DropShadowEffect" />
+            </Style.Resources>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid x:Name="grdAllPage">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"></RowDefinition>
+                <RowDefinition Height="100"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Rectangle Width="Auto" Height="Auto" Grid.Row="0" Grid.Column="0"  >
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0,2" StartPoint="0,0">
+                        <GradientStop Color="Black" Offset="0"/>
+                        <GradientStop Color="White" Offset="0.5"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="Auto" Height="Auto" Grid.Row="1"  >
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0,2" StartPoint="0,0">
+                        <GradientStop Color="Black" Offset="0"/>
+                        <GradientStop Color="White" Offset="0.5"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="Auto" Height="Auto" Grid.Row="2"  >
+                <Rectangle.Fill>
+                    <LinearGradientBrush EndPoint="0,2" StartPoint="0,0">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="Black" Offset="0.5"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+
+
+            <mycontrols:BorderImages x:Name="BorderImages" Visibility="Hidden" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Grid.Row="1" Grid.RowSpan="2"></mycontrols:BorderImages>
+            <Border CornerRadius="10" x:Name="bGeneralContainer"  BorderBrush="Orange" Background="Gray" Grid.Row="1" Grid.RowSpan="2" BorderThickness="2" >
+                <Grid  x:Name="generalContainer" Background="Transparent"  ClipToBounds="True" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"  >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*"></ColumnDefinition>
+
+                        <ColumnDefinition Width="1*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Viewbox Grid.Column="0">
+                        <Grid Margin="50" RenderTransformOrigin="0.5,0.5" Grid.Column="0" RenderOptions.BitmapScalingMode="Fant" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"  x:Name="imageContainer" ClipToBounds="True" Background="White"  >
+                            <Grid.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform CenterX="0" CenterY="0" ScaleX="1" ScaleY="1"></ScaleTransform>
+                                    <SkewTransform/>
+                                    <RotateTransform/>
+                                </TransformGroup>
+                            </Grid.RenderTransform>
+                            <Image x:Name="imageUi" RenderTransformOrigin="0.5,0.5" ClipToBounds="True" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform"  >
+                                <Image.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform CenterX="0" CenterY="0"/>
+                                        <SkewTransform/>
+                                        <RotateTransform/>
+                                        <TranslateTransform Y="0" X="0"/>
+                                    </TransformGroup>
+                                </Image.RenderTransform>
+
+                            </Image>
+
+
+                            <Image x:Name="BorderImageUi" RenderTransformOrigin="0.5,0.5" ClipToBounds="True" RenderOptions.BitmapScalingMode="Fant" Stretch="Fill" ></Image>
+                            <TextBlock x:Name="textBlock" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center" Height="Auto" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" >
+                                <TextBlock.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform/>
+                                        <SkewTransform/>
+                                        <RotateTransform/>
+                                        <TranslateTransform />
+                                    </TransformGroup>
+                                    
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                        </Grid>
+                    </Viewbox>
+                    <Border Grid.Column="1" BorderThickness="1" BorderBrush="Black" CornerRadius="5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="60"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="50"/>
+                                <RowDefinition Height="60"/>
+                            </Grid.RowDefinitions>
+                            <Button Name="btnEditCanceled" Grid.Row="0" Height="40" VerticalAlignment="Top" Margin="10" Width="150" Content="ביטול" Click="btnEditCanceled_Click"></Button>
+                            <Grid Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="50"></RowDefinition>
+                                    <RowDefinition Height="*"></RowDefinition>
+                                </Grid.RowDefinitions>
+                                <WrapPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+                                    <Border CornerRadius="12"   BorderBrush="Black" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                        <Expander Height="50" Cursor="Hand" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" x:Name="ExpImageManip" Header="עריכת תמונה" IsExpanded="True" ></Expander>
+                                    </Border>
+                                    <Border CornerRadius="12" BorderBrush="Black" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                        <Expander x:Name="ExpImageTuning" Cursor="Hand" Height="50" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" Header="מיקום תמונה" ></Expander>
+                                    </Border>
+                                </WrapPanel>
+                                <WrapPanel Orientation="Horizontal" Width="Auto" HorizontalAlignment="Center" Grid.Row="1" MaxWidth="150">
+                                    <mycontrols:ImageManip HorizontalAlignment="Center"  x:Name="ImageManip" Visibility="Visible" ></mycontrols:ImageManip>
+                                </WrapPanel>
+                                <mycontrols:ImageTuning  x:Name="ImageTuning" HorizontalAlignment="Center" Grid.Row="1" Visibility="Hidden"></mycontrols:ImageTuning>
+                                <mycontrols:Passports x:Name="Passports"  HorizontalAlignment="Center" VerticalAlignment="Top" Height="150" Width="200" Grid.Row="1" Visibility="Hidden"></mycontrols:Passports>
+                            </Grid>
+                            <Label Content="מסגרת אחרונה" Height="5"></Label>
+                            <Viewbox Grid.Row="2">
+                                <WrapPanel Orientation="Vertical">
+                               
+                                <Image x:Name="imgLastBorder" MouseUp="Image_MouseUp" Cursor="Hand"></Image>
+                                </WrapPanel>
+                            </Viewbox>
+                                <Button Name="btnEditFinished" Grid.Row="3" Height="40" VerticalAlignment="Bottom" Margin="10" Width="150" Content="סיימתי" Click="btnEditFinished_Click"></Button>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+            </Border>
+            <mycontrols:TextControl x:Name="grdAddTextImage" Visibility="Hidden" Grid.Column="0" Grid.ColumnSpan="4" Grid.Row="0" Grid.RowSpan="4"></mycontrols:TextControl>
+
+        </Grid>
+
+
+
+        <mymaincontrols:PopupWrapper x:Name="Popup"></mymaincontrols:PopupWrapper>
+    </Grid>
+</Window>

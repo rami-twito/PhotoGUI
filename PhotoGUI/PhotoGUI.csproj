@@ -1,0 +1,549 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{AB0C14AF-5DE8-44CB-9C35-E25F84D8859F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PhotoGUI</RootNamespace>
+    <AssemblyName>PhotoGUI</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>http://localhost/RamiSoftWeb/</PublishUrl>
+    <Install>false</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <DisallowUrlActivation>true</DisallowUrlActivation>
+    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationVersion>1.5.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>true</UseApplicationTrust>
+    <ExcludeDeploymentUrl>true</ExcludeDeploymentUrl>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>camera_48.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>39F8473B51680C6C4F04A100A0C0E8706BFB6247</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>PhotoGUI_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <TargetZone>Custom</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge.Imaging">
+      <HintPath>..\..\..\..\..\..\Downloads\AForge.NET Framework-2.1.5-(libs only)\Release\AForge.Imaging.dll</HintPath>
+    </Reference>
+    <Reference Include="hebDate">
+      <HintPath>..\..\..\hebDate\hebDate\bin\Debug\hebDate.dll</HintPath>
+    </Reference>
+    <Reference Include="InputSimulator">
+      <HintPath>..\..\..\PhotoGUINew\PhotoGUI\bin\Release\InputSimulator.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WpfKb, Version=0.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\WpfKb.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="GApp.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="AddBorderToAll.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\BorderImages.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\ImageManip.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\ImageTuning.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\Passports.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\PMGeneralButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\CustomControls\TextControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AdvancedEdit\MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="BordersCollection.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Calendar\CalendarMain.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Calendar\UserControls\ImageTuning.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\GeneralControlPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\PagerInfo.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\popupWrapper.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\TopPanel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="EditImage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="FlowDocument1.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Window1.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="AdvancedEdit\CustomControls\BorderImages.xaml.cs">
+      <DependentUpon>BorderImages.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedEdit\CustomControls\Passports.xaml.cs">
+      <DependentUpon>Passports.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="AdvancedEdit\CustomControls\PMButtonBase.cs" />
+    <Compile Include="AdvancedEdit\CustomControls\PMGeneralButton.xaml.cs">
+      <DependentUpon>PMGeneralButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Calendar\CalendarDetailsEventArgs.cs" />
+    <Compile Include="Calendar\CalendarMain.xaml.cs">
+      <DependentUpon>CalendarMain.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Calendar\UserControls\ImageTuning.xaml.cs">
+      <DependentUpon>ImageTuning.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\GifImage.cs" />
+    <Compile Include="CustomControls\PagerInfo.xaml.cs">
+      <DependentUpon>PagerInfo.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\popupWrapper.xaml.cs">
+      <DependentUpon>popupWrapper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\EditImageInfo.cs" />
+    <Compile Include="Helpers\EnumsType.cs" />
+    <Compile Include="Helpers\FolderTreeViewItem.cs" />
+    <Compile Include="Helpers\FontSize.cs" />
+    <Compile Include="AdvancedEdit\CustomControls\ImageManip.xaml.cs">
+      <DependentUpon>ImageManip.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ImageProperties.cs" />
+    <Compile Include="AdvancedEdit\CustomControls\ImageTuning.xaml.cs">
+      <DependentUpon>ImageTuning.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedEdit\CustomControls\TextControl.xaml.cs">
+      <DependentUpon>TextControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ItemSelectedEventArgs.cs" />
+    <Compile Include="AdvancedEdit\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\GeneralControlPanel.xaml.cs">
+      <DependentUpon>GeneralControlPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\TopPanel.xaml.cs">
+      <DependentUpon>TopPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="GApp.xaml.cs">
+      <DependentUpon>GApp.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\ValidationManager.cs" />
+    <Compile Include="Window1.xaml.cs">
+      <DependentUpon>Window1.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddBorderToAll.xaml.cs">
+      <DependentUpon>AddBorderToAll.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="App.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>App.settings</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Async\Async.cs" />
+    <Compile Include="BordersCollection.xaml.cs">
+      <DependentUpon>BordersCollection.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\PhotoLoader.cs" />
+    <Compile Include="EditImage.xaml.cs">
+      <DependentUpon>EditImage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Settings.cs" />
+    <Compile Include="Utils.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="App.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>App.Designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="PhotoGUI_TemporaryKey.pfx" />
+    <None Include="Properties\app.manifest">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Collage\Collage.csproj">
+      <Project>{941AEF66-E55B-4EE9-8E46-375D8A2A05E5}</Project>
+      <Name>Collage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ImageProcessor\ImageProcessor.csproj">
+      <Project>{60820B3B-029C-47D2-804D-A1FDA7461291}</Project>
+      <Name>ImageProcessor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Logger\Logger.csproj">
+      <Project>{BFE8A47C-C748-4F82-A628-D11334A953A7}</Project>
+      <Name>Logger</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoGUI.AsyncOperation\PhotoGUI.AsyncOperation.csproj">
+      <Project>{1BAD1A99-229A-4DE6-8D41-686EA1952997}</Project>
+      <Name>PhotoGUI.AsyncOperation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoGUI.Configuration\PhotoGUI.Configuration.csproj">
+      <Project>{D63D39DD-F085-4A62-9CC7-C2B0FE24AE88}</Project>
+      <Name>PhotoGUI.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoGUI.Helpers\PhotoGUI.Helpers.csproj">
+      <Project>{BA25C27D-292A-4146-94DD-9510FDA810D7}</Project>
+      <Name>PhotoGUI.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotoManip\PhotoManip.csproj">
+      <Project>{00CD10DE-89BD-463C-8AEE-1C4AF069FF8C}</Project>
+      <Name>PhotoManip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PhotosLoader\PhotosLoader.csproj">
+      <Project>{BBAA821B-A7A8-4358-B356-02E5A19F6C4F}</Project>
+      <Name>PhotosLoader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PortableDevices\PortableDevices.csproj">
+      <Project>{54A55C7D-0660-48C1-ADC3-C4CD1BD39B86}</Project>
+      <Name>PortableDevices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SecUtil\SecUtil.csproj">
+      <Project>{B13B5382-DB1F-4AF6-A7F6-90F31E13D27E}</Project>
+      <Name>SecUtil</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UIAdapter\UIAdapter.csproj">
+      <Project>{A4B99555-787E-436C-86C2-B82444834E6C}</Project>
+      <Name>UIAdapter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WpfCustomContols\WpfCustomContols.csproj">
+      <Project>{E7FBF2B5-E154-4346-913F-B561340F0E21}</Project>
+      <Name>WpfCustomContols</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Hail_Heavy.png" />
+    <Resource Include="Resources\Pollen_Flower.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\001_08.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\001_37.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\86.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\001_25.png" />
+    <Resource Include="Resources\001_26.png" />
+    <Resource Include="Resources\001_27.png" />
+    <Resource Include="Resources\001_28.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\001_25g.png" />
+    <Resource Include="Resources\001_26g.png" />
+    <Resource Include="Resources\001_27g.png" />
+    <Resource Include="Resources\001_28g.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\progress_bar.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\object_08.png" />
+    <Resource Include="Resources\object_09.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\object_08g.png" />
+    <Resource Include="Resources\object_09g.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Repeat.png" />
+    <Resource Include="Resources\Repeat_01.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\png17.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\zoomin.png" />
+    <Resource Include="Resources\zoomout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\ok.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\tool.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\object_10.png" />
+    <Resource Include="Resources\object_11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\object_12.png" />
+    <Resource Include="Resources\object_13.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\close.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\exclamation.png" />
+    <Resource Include="Resources\exclamation_circle_frame.png" />
+    <Resource Include="Resources\information_balloon.png" />
+    <Resource Include="Resources\question_button.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\exclamation1.png" />
+    <Resource Include="Resources\exclamation5.png" />
+    <Resource Include="Resources\question2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\ajaxloader.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\brushed-silver-metallic-background1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Cute Ball - Go.png" />
+    <Resource Include="Resources\Cute Ball - Stop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="camera_48.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\ValidationConfig.xml">
+      <SubType>Designer</SubType>
+    </Resource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="PhotoGUI.Config.xml">
+      <SubType>Designer</SubType>
+    </Resource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\leather-book-preview.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\1328101984_Zoom-in.png" />
+    <Resource Include="Resources\1328101985_Zoom-out.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\gree-arrow-up-icon.png" />
+    <Resource Include="Resources\green-arrow-down-icon.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>copy /Y "$(ProjectDir)PhotoGUI.Config.xml" "$(TargetDir)PhotoGUI.Config.xml"</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Validations>
+    <AppConfig>
+        <config key="CompanyName" HebDesc="שם חברה/עסק" Req="0" value="פיתוח תמונות"/>
+        <config key="CompanyLogo"  HebDesc="לוגו חברה" Req="0" ValidType="FileExist" value="c:\ComLogo\rami1.jpg"/>
+        <config key="CompanySlogan" HebDesc="סלוגן חברה" Req="0" value="מספר 1 בעיר"/>
+
+        <!--<config key="BordersImages" HebDesc="תיקיית מסגרות" Req="2" ValidType="FolderExist"  value="c:\borders"/>-->
+        <!--<config key="IsDemo" HebDesc="לוגו חברה" Req="0" value="False"/>-->
+        <config key="ImageExtensions" HebDesc="סיומות של תמונות" Req="2" value="png,jpg,gif"/>
+
+        <!--<config key="TempDir" HebDesc="לוגו חברה" Req="0" value="c:\TempImages"/>-->
+        <config key="PicturesSize" HebDesc="רשימת גודל של תמונות" Req="2" value="10*15,13*18"/>
+        <config key="DestinationPath" HebDesc="תיקיית יעד לתמונות" Req="2" ValidType="FolderExist" value="c:\destinationPhotos"/>
+        <!--<config key="DemoSourcePath" value="c:\pics"/>-->
+        <config key="LogFilePath" HebDesc="תיקיית לוג" Req="0" ValidType="FolderExist" value="c:\PhotoGUILog"/>
+        <config key="DriversToGrab" HebDesc="רשימת כוננים לסריקה" Req="2" value="l,k,m,h,i,g,e,j,n,f"/>
+        <config key="ImageQuality" HebDesc="איכות תמונה בהצגת תמונות" Req="2" value="2"/>
+        <config key="CustomerInfoFileName" HebDesc="שם קובץ פרטי לקוח" Req="2" value="CustomerInfo.txt"/>
+        <!--<config key="LPTPrinter" HebDesc="האם המדפסת מסוג LPT" Req="2" value="True"/>-->
+        <!--<config key="LPTName" HebDesc="לוגו חברה" Req="0" value="LPT3"/>-->
+        <config key="ItemsPerPage" HebDesc="מספר תמונות להצגה בעמוד" Req="2" value="27"/>
+        <config key="ImageMoveAmount" HebDesc="מרחק הזזת תמונה בתוך מסגרת" Req="2" value="100"/>
+        <config key="ImageZoomAmount" HebDesc="מרחק תזוזת תמונה בזום" Req="2" value="1.005"/>
+        <config key="DefaultBorderFolder" HebDesc="תקיית ברירת מחדל של מסגרות" Req="2" value="כללי"/>
+        <config key="SemiAutoDriveDetective" HebDesc="זיהוי אוטומטי של כונן נייד" Req="2" value="True"/>
+        <!--<config key="PhotoGui" value="PhotoGui.dll"/>-->
+        <config key="ZeroCurrentPictureCountOnEdit" HebDesc="ביטול בחירת התמונה הנוכחית במקרה של עריכה" Req="2" value="True"/>
+    </AppConfig>
+</Validations>

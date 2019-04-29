@@ -1,0 +1,33 @@
+﻿<Config>
+    <KeyValues>
+        <KeyValue key="CompanyName" type="string" value="פיתוח תמונות" />
+        <KeyValue key="CompanyLogo" type="string" value="c:\ComLogo\rami1.jpg" />
+        <KeyValue key="CompanySlogan" type="string" value="מספר 1 בעיר" />
+        <!--<KeyValue key="BordersImages" type="string" value="c:\borders" />-->
+        <KeyValue key="ImageExtensions" type="string" value="png,jpg,gif" />
+        <KeyValue key="PicturesSize" type="string" value="9*13,10*15,13*18,18*25,25*38,38*45" />
+        <KeyValue key="DestinationPath" type="string" value="c:\destinationPhotos" />
+        <KeyValue key="LogFilePath" type="string" value="c:\PhotoGUILog" />
+        <KeyValue key="DriversToGrab" type="string" value="f" />
+        <KeyValue key="ImageQuality" type="string" value="6" />
+        <KeyValue key="CustomerInfoFileName" type="string" value="CustomerInfo.txt" />
+        <KeyValue key="IsLPTPrinter" type="bool" value="True" />
+        <KeyValue key="LPTName" type="string" value="LPT3" />
+        <KeyValue key="ItemsPerPage" type="int" value="6" />
+        <KeyValue key="ImageMoveAmount" type="string" value="100" />
+        <KeyValue key="ImageZoomAmount" type="string" value="1.005" />
+        <KeyValue key="DefaultBorderFolder" type="string" value="כללי" />
+        <KeyValue key="SemiAutoDriveDetective" type="bool" value="True" />
+        <KeyValue key="PhotoGui" type="string" value="PhotoGui.dll" />
+        <KeyValue key="ZeroCurrentPictureCountOnEdit" type="bool" value="True" />
+        <KeyValue key="BooksSize" type="string" value="10*20,20*40" />
+        <KeyValue key="CalendarSize" type="string" value="20*15,40*30" />
+        <KeyValue key="CalendarYears" type="string" value="5770,5771,5772,5773,5774,5775,5776,5777,5778,5779" />
+        <KeyValue key="BorderSeparateFolder" type="bool" value="False" />
+        <KeyValue key="ImagePreview" type="bool" value="True" />
+    </KeyValues>
+    <Passports>
+        <Passport country="ישראל" size="4.5*3.5" images="4"></Passport>
+        <Passport country="ארה&quot;ב" size="5*5" images="2"></Passport>
+    </Passports>
+</Config>

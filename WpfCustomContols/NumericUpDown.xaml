@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="WpfCustomContols.NumericUpDown"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="300" Width="300" Name="numericUpDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10"></RowDefinition>
+            <RowDefinition Height="10"></RowDefinition>
+            <RowDefinition Height="10"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Button Name="btnUpCommand" Click="btnUpCommand_Click" Grid.Row="0" Width="30" Height="15"  >
+            <Button.Content>
+                <Rectangle Width="20" Height="10">
+                    <Rectangle.Fill>
+                        <SolidColorBrush Color="Aqua" />
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Button.Content>
+        </Button>
+        <TextBox Name="txtImagesCount" Grid.Row="1" Text="{Binding ElementName=numericUpDown,Path=Value}"  Width="50" Height="20"></TextBox>
+        <Button Name="btnDownCommand" Click="btnDownCommand_Click" Grid.Row="0" Width="30" Height="15" >
+            <Button.Content>
+                <Rectangle Width="20" Height="10">
+                    <Rectangle.Fill>
+                        <SolidColorBrush Color="Aqua" />
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Button.Content>
+        </Button>
+    </Grid>
+</UserControl>
