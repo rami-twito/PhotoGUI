@@ -6,7 +6,7 @@ using _tagpropertykey = PortableDeviceApiLib._tagpropertykey;
 using IPortableDeviceKeyCollection = PortableDeviceApiLib.IPortableDeviceKeyCollection;
 using IPortableDeviceValues = PortableDeviceApiLib.IPortableDeviceValues;
 using System.IO;
-using System.Runtime.InteropServices;
+using System.Runtime.InteropServices ;
 
 namespace PortableDevices
 {
